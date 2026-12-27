@@ -109,7 +109,7 @@ public class InventoryItemsController(AppDbContext db, ShopCacheService shopCach
 
     // Özel işlem: eşyanın seviyesini 1 artırır, en fazla 10 olabilir.
     [Authorize]
-    [HttpPost("{id:int}/upgrade")]
+    [HttpPut("{id:int}/upgrade")]
     public async Task<ActionResult<InventoryItemGetDto>> Upgrade(int id)
     {
         var item = await FindAsync(id);

@@ -89,7 +89,7 @@ erDiagram
 | GET | `/api/inventoryitems/{id}` | Herkes | Tek eşya |
 | POST | `/api/inventoryitems` | Karakterin sahibi, Admin | Eşya ekle |
 | PUT | `/api/inventoryitems/{id}` | Sahibi, Admin | Eşya güncelle |
-| POST | `/api/inventoryitems/{id}/upgrade` | Sahibi, Admin | **Özel işlem:** seviyeyi 1 artır (en fazla 10) |
+| PUT | `/api/inventoryitems/{id}/upgrade` | Sahibi, Admin | **Özel işlem:** seviyeyi 1 artır (en fazla 10) |
 | DELETE | `/api/inventoryitems/{id}` | Sahibi, Admin | Eşya sil |
 
 ## Nasıl çalışıyor

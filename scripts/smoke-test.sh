@@ -66,12 +66,12 @@ call GET /api/inventoryitems/shop; check "Güncellemeden sonra cache temizlenir"
 call GET "/api/inventoryitems?gameCharacterId=$CH"; check "Karakterin envanteri" var "$(has "Hancer$STAMP")"
 
 echo "Seviye yükseltme"
-call POST "/api/inventoryitems/$IT/upgrade" "$TB"; check "Başkasının eşyası yükseltilemez" 403 "$CODE"
-call POST "/api/inventoryitems/$IT/upgrade" "$TA"; check "Seviye 0 -> 1" var "$(has '"upgradeLevel":1,')"
+call PUT "/api/inventoryitems/$IT/upgrade" "$TB"; check "Başkasının eşyası yükseltilemez" 403 "$CODE"
+call PUT "/api/inventoryitems/$IT/upgrade" "$TA"; check "Seviye 0 -> 1" var "$(has '"upgradeLevel":1,')"
 call GET /api/inventoryitems/shop; check "Yükseltmeden sonra cache temizlenir" MISS "$CACHE"
-for _ in 2 3 4 5 6 7 8 9 10; do call POST "/api/inventoryitems/$IT/upgrade" "$TA"; done
+for _ in 2 3 4 5 6 7 8 9 10; do call PUT "/api/inventoryitems/$IT/upgrade" "$TA"; done
 check "Seviye 10'a çıkar" var "$(has '"upgradeLevel":10,')"
-call POST "/api/inventoryitems/$IT/upgrade" "$TA"; check "10'dan sonra reddedilir" 400 "$CODE"
+call PUT "/api/inventoryitems/$IT/upgrade" "$TA"; check "10'dan sonra reddedilir" 400 "$CODE"
 
 echo "Silme (soft delete)"
 call GET /api/inventoryitems/shop
